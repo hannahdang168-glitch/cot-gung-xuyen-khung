@@ -592,6 +592,36 @@
     lines.push('Thanh toán: ' + (payMethod === 'bank' ? 'Chuyển khoản Vietcombank — MAI THI THUY LIEN — 1013794864' : 'Ship COD (nhận hàng thanh toán)'));
     if(note) lines.push('Ghi chú: ' + note);
     var summary = lines.join('\n');
+    // === Gửi đơn lên Google Sheet "KHACH HANG DAT GUNG" (song song, không đổi luồng cũ; lỗi thì bỏ qua) ===
+    var SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwdo-4x7ZCKlb3jJcB8ciEAl3dTfX_2SUGZdmDDcihEv6Ql0qTrodgR-UHKYoleOkDx/exec';
+    (function sendOrderToSheet() {
+      try {
+        if (!SHEET_WEBAPP_URL || SHEET_WEBAPP_URL.indexOf('script.google.com') === -1) return;
+        var prodParts = [];
+        var totalQty = 0;
+        PRODUCTS.forEach(function (p) {
+          if (qty[p.id] > 0) {
+            prodParts.push(p.name + (p.desc ? ' (' + p.desc + ')' : '') + ' × ' + qty[p.id]);
+            totalQty += qty[p.id];
+          }
+        });
+        var orderData = {
+          name: name,
+          phone: phoneRaw,
+          address: addr + ' — Khu vực: ' + region + (note ? ' — Ghi chú: ' + note : ''),
+          products: prodParts.join('; '),
+          quantity: totalQty,
+          total: sub + SHIP,
+          payment: payMethod === 'bank' ? 'Chuyển khoản' : 'Ship COD'
+        };
+        fetch(SHEET_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(orderData)
+        }).catch(function () { /* gửi Sheet lỗi không được làm hỏng trải nghiệm đặt hàng */ });
+      } catch (_) { /* bỏ qua mọi lỗi phía gửi Sheet */ }
+    })();
     document.getElementById('orderSummary').textContent = summary;
     var box = document.getElementById('successBox');
     box.classList.add('show');
