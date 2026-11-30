@@ -113,7 +113,7 @@
   .field{margin-bottom:16px}
   .field label{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--brown);font-size:.94rem;margin-bottom:7px}
   .field label svg{width:16px;height:16px;stroke:var(--orange)}
-  .field input,.field select,.field textarea{width:100%;background:var(--soft-2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;font-size:.97rem;color:var(--ink);outline:none;transition:border-color .15s}
+  .field input,.field select,.field textarea{width:100%;background:var(--soft-2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s}
   .field textarea{min-height:74px;resize:vertical}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
   .field .err{display:none;color:#C0392B;font-size:.82rem;margin-top:5px;font-weight:500}
@@ -135,7 +135,7 @@
   .prod .info .ds b{color:var(--orange);font-weight:700}
   .qty{display:none;align-items:center;gap:2px;flex:0 0 auto}
   .prod.selected .qty{display:flex}
-  .qty button{width:38px;height:38px;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.15rem;font-weight:700;color:var(--brown);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .qty button{width:44px;height:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.15rem;font-weight:700;color:var(--brown);cursor:pointer;display:flex;align-items:center;justify-content:center}
   .qty button:active{background:var(--soft)}
   .qty .n{min-width:30px;text-align:center;font-weight:800;color:var(--brown)}
 
@@ -181,12 +181,23 @@
   .sticky{position:fixed;right:18px;bottom:18px;z-index:50;background:linear-gradient(135deg,var(--orange-2),var(--orange-deep));color:#fff;font-family:"Baloo 2",sans-serif;font-weight:700;letter-spacing:.04em;border:none;border-radius:999px;padding:14px 24px;min-height:50px;cursor:pointer;box-shadow:var(--shadow-btn);display:flex;align-items:center;gap:8px;font-size:.98rem}
   .sticky svg{width:18px;height:18px;stroke:#fff}
 
+  /* Diem chon so luong thu 2 o bang gia + thanh tong tien dinh */
+  .qty.qty-top{display:flex}
+  .price-row[data-pid]{cursor:pointer}
+  .price-row.has-qty{background:#FFF6EA;border-radius:10px}
+  .price-row .qty-top{margin-left:8px}
+  .sticky-sum{display:none;font-weight:600}
+  .sticky.has-items .sticky-sum{display:inline}
   @media (max-width:640px){
     .cols,.freq,.grid2,.pay-grid{grid-template-columns:1fr}
     .card{padding:22px 19px}
     .form-card{padding:24px 18px}
     .hero-img img{height:44vh;min-height:280px}
-    .sticky{left:14px;right:14px;justify-content:center;bottom:12px}
+    .sticky{display:none;left:14px;right:14px;bottom:12px;justify-content:space-between}
+    .sticky.has-items{display:flex}
+    .sticky.form-inview{display:none}
+    .price-row{flex-wrap:wrap;row-gap:4px}
+    .price-row .qty-top{margin-left:auto}
     footer{padding-bottom:110px}
     .prod{flex-wrap:wrap}
   }
@@ -315,25 +326,25 @@
 
     <div class="price-group">
       <h3>🌿 Nước cốt gừng xuyên khung — chai 1 lít</h3>
-      <div class="price-row"><div class="name">Bản ĐẶC BIỆT<span class="tag new">MỚI</span><small>Phù hợp với người đang bệnh</small></div><div class="pr">620.000đ</div></div>
-      <div class="price-row"><div class="name">🔥 Bản NÓNG<small>Phù hợp người lớn</small></div><div class="pr">500.000đ</div></div>
-      <div class="price-row"><div class="name">🌼 Bản THƯỜNG<small>An toàn cho em bé</small></div><div class="pr">350.000đ</div></div>
+      <div class="price-row" data-pid="dac-biet"><div class="name">Bản ĐẶC BIỆT<span class="tag new">MỚI</span><small>Phù hợp với người đang bệnh</small></div><div class="pr">620.000đ</div></div>
+      <div class="price-row" data-pid="nong"><div class="name">🔥 Bản NÓNG<small>Phù hợp người lớn</small></div><div class="pr">500.000đ</div></div>
+      <div class="price-row" data-pid="thuong"><div class="name">🌼 Bản THƯỜNG<small>An toàn cho em bé</small></div><div class="pr">350.000đ</div></div>
     </div>
 
     <div class="price-group">
       <h3>🍯 Siro ho, sổ mũi — kháng sinh tự nhiên</h3>
-      <div class="price-row"><div class="name">Siro 1,2 kg</div><div class="pr">550.000đ</div></div>
-      <div class="price-row"><div class="name">Siro 2,5 kg</div><div class="pr">900.000đ</div></div>
-      <div class="price-row"><div class="name">Siro 5 kg</div><div class="pr">1.700.000đ</div></div>
+      <div class="price-row" data-pid="siro-12"><div class="name">Siro 1,2 kg</div><div class="pr">550.000đ</div></div>
+      <div class="price-row" data-pid="siro-25"><div class="name">Siro 2,5 kg</div><div class="pr">900.000đ</div></div>
+      <div class="price-row" data-pid="siro-5"><div class="name">Siro 5 kg</div><div class="pr">1.700.000đ</div></div>
     </div>
 
     <div class="price-group">
       <h3>🧺 Sản phẩm dùng kèm</h3>
-      <div class="price-row"><div class="name">🪥 Bàn chải massage đánh gừng<small>1 cái</small></div><div class="pr">70.000đ</div></div>
-      <div class="price-row"><div class="name">🧂 Muối gừng<small>Pha tắm / ngâm chân / ngâm mông — 1 kg</small></div><div class="pr">50.000đ</div></div>
-      <div class="price-row"><div class="name">🧂 Muối gừng — combo 3 kg<small>Pha tắm / ngâm chân / ngâm mông</small></div><div class="pr">100.000đ</div></div>
-      <div class="price-row"><div class="name">Đường mía tự nhiên (cát lu) / Mật mía</div><div class="pr">120.000đ</div></div>
-      <div class="price-row"><div class="name">Đường phèn</div><div class="pr">160.000đ</div></div>
+      <div class="price-row" data-pid="ban-chai"><div class="name">🪥 Bàn chải massage đánh gừng<small>1 cái</small></div><div class="pr">70.000đ</div></div>
+      <div class="price-row" data-pid="muoi-1"><div class="name">🧂 Muối gừng<small>Pha tắm / ngâm chân / ngâm mông — 1 kg</small></div><div class="pr">50.000đ</div></div>
+      <div class="price-row" data-pid="muoi-3"><div class="name">🧂 Muối gừng — combo 3 kg<small>Pha tắm / ngâm chân / ngâm mông</small></div><div class="pr">100.000đ</div></div>
+      <div class="price-row" data-pid="duong-mia"><div class="name">Đường mía tự nhiên (cát lu) / Mật mía</div><div class="pr">120.000đ</div></div>
+      <div class="price-row" data-pid="duong-phen"><div class="name">Đường phèn</div><div class="pr">160.000đ</div></div>
     </div>
 
     <p class="ship-note">🚚 Phí ship đồng giá toàn quốc: <b>25.000đ / đơn</b> — thanh toán chuyển khoản hoặc ship COD</p>
@@ -438,7 +449,7 @@
   <p>Tự nhiên · An toàn · Hiệu quả cho cả gia đình</p>
 </footer>
 
-<button class="sticky" id="stickyBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>ĐẶT HÀNG</button>
+<button class="sticky" id="stickyBtn" type="button"><span class="sticky-sum">Tổng: <b id="stickyTotal">0đ</b></span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>ĐẶT HÀNG</button>
 
 <script>
 (function(){
@@ -487,10 +498,18 @@
       var n = el.querySelector('.qty .n');
       if(n) n.textContent = Math.max(qty[id], 1);
     });
+    document.querySelectorAll('.price-row[data-pid]').forEach(function(el){
+      var pid = el.getAttribute('data-pid');
+      el.classList.toggle('has-qty', qty[pid] > 0);
+      var tn = el.querySelector('.qty-top .n');
+      if(tn) tn.textContent = qty[pid];
+    });
     var sub = subtotal();
     document.getElementById('subTotal').textContent = fmt(sub);
     document.getElementById('shipVal').textContent = sub > 0 ? fmt(SHIP) : '25.000đ (tính khi có sản phẩm)';
     document.getElementById('grandTotal').textContent = fmt(sub > 0 ? sub + SHIP : 0);
+    document.getElementById('stickyTotal').textContent = fmt(sub > 0 ? sub + SHIP : 0);
+    document.getElementById('stickyBtn').classList.toggle('has-items', sub > 0);
   }
   list.addEventListener('click', function(e){
     var prod = e.target.closest('.prod'); if(!prod) return;
@@ -514,6 +533,37 @@
     qty[id] = qty[id] > 0 ? 0 : 1;
     refresh();
   });
+
+  /* Điểm chọn số lượng thứ 2: bảng giá phía trên — dùng CHUNG trạng thái qty với form */
+  document.querySelectorAll('.price-row[data-pid]').forEach(function(row){
+    var pid = row.getAttribute('data-pid');
+    if(!(pid in qty)) return;
+    var q = document.createElement('span');
+    q.className = 'qty qty-top';
+    q.innerHTML = '<button type="button" data-act="minus" aria-label="Giảm số lượng">−</button><span class="n">0</span><button type="button" data-act="plus" aria-label="Tăng số lượng">+</button>';
+    row.appendChild(q);
+    row.addEventListener('click', function(e){
+      var btn = e.target.closest('button');
+      if(btn){
+        e.stopPropagation();
+        if(btn.getAttribute('data-act') === 'plus') qty[pid]++;
+        else qty[pid] = Math.max(0, qty[pid] - 1);
+      } else {
+        qty[pid] = qty[pid] > 0 ? 0 : 1;
+      }
+      document.getElementById('prodErr').classList.remove('show');
+      refresh();
+    });
+  });
+
+  /* Ẩn thanh tổng tiền dính khi khách đang ở trong form, tránh che nút gửi đơn */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        document.getElementById('stickyBtn').classList.toggle('form-inview', en.isIntersecting);
+      });
+    }).observe(document.getElementById('dat-hang'));
+  }
 
   var payMethod = 'bank';
   var payBank = document.getElementById('payBank'), payCod = document.getElementById('payCod');
