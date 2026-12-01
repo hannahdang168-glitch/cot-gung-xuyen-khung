@@ -176,6 +176,12 @@
   .success h3 svg{width:22px;height:22px;stroke:#4C9A2A}
   .success pre{white-space:pre-wrap;font:inherit;font-size:.93rem;background:#fff;border:1px solid #DCEBCB;border-radius:12px;padding:14px 16px;margin:13px 0;color:var(--ink)}
   .success .btn{background:linear-gradient(135deg,#5FA83C,#3E7A1E);box-shadow:0 10px 22px rgba(76,154,42,.3);font-size:.95rem;padding:12px 24px;min-height:46px}
+  .contact-note{background:#fff;border:1.5px solid #BFE0A8;border-radius:14px;padding:16px 18px;margin-top:14px;text-align:left}
+  .contact-note p{font-size:1rem;line-height:1.6;color:var(--ink)}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .contact-btn{display:inline-flex;align-items:center;gap:7px;background:#0068FF;color:#fff;font-weight:700;font-size:.95rem;padding:11px 18px;border-radius:999px;text-decoration:none;min-height:44px}
+  .contact-btn:hover{opacity:.92}
+  .contact-text{font-size:.95rem;color:var(--ink)}
 
   footer{background:var(--brown-dark);color:#EAD9BE;text-align:center;padding:30px 16px 92px}
   footer .f-name{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.15rem;color:#FFD9A0;display:flex;justify-content:center;gap:8px;align-items:center}
@@ -463,8 +469,15 @@
       <button type="submit" class="btn submit"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>ĐẶT HÀNG NGAY</button>
 
       <div class="success" id="successBox">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>Đã tạo đơn hàng thành công!</h3>
-        <p style="margin:6px 0 0">Chị copy nội dung đơn bên dưới và gửi cho shop qua Messenger/Zalo để shop xác nhận &amp; gửi hàng nhanh nhất nha. Nếu đã chọn <b>Chuyển khoản</b>, chị quét mã QR phía trên và ghi rõ số điện thoại đặt hàng giúp em ạ.</p>
+        <h3>🎉 Bạn đã đặt hàng thành công!</h3>
+        <div class="contact-note" id="contactNote">
+          <p style="margin:0">Vui lòng liên hệ Liên qua Zalo hoặc Facebook <b>Mai Liên</b> để nhận hướng dẫn sử dụng và hỗ trợ nhé! ❤️</p>
+          <div class="contact-actions">
+            <a class="contact-btn" href="https://zalo.me/0964523907" target="_blank" rel="noopener">💬 Zalo: 0964 523 907</a>
+            <span class="contact-text">Facebook: <b>Mai Liên</b></span>
+          </div>
+        </div>
+        <p style="margin:10px 0 0">Chị copy nội dung đơn bên dưới và gửi cho shop qua Messenger/Zalo để shop xác nhận &amp; gửi hàng nhanh nhất nha. Nếu đã chọn <b>Chuyển khoản</b>, chị quét mã QR phía trên và ghi rõ số điện thoại đặt hàng giúp em ạ.</p>
         <pre id="orderSummary"></pre>
         <button type="button" class="btn" id="copyOrder">📋 Sao chép nội dung đơn hàng</button>
         <span id="copiedMsg" style="margin-left:10px;color:#3E7A1E;font-weight:600;display:none">Đã sao chép ✓</span>
